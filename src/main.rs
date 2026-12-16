@@ -40,5 +40,9 @@ impl App for Browser {
     }
 }
 fn main() -> Result<(), String> {
+    // DirectX 12 avoids a startup crash with the default graphics backend
+    // observed on Windows. Other platforms keep wgpu automatic selection.
+    #[cfg(target_os = "windows")]
+    unsafe { std::env::set_var("WGPU_BACKEND", "dx12"); }
     run(Options::default(), Browser { address: String::new(), private: false, tabs: vec!["Start Page".into()], selected: 0, settings: false })
 }
