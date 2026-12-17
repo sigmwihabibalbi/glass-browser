@@ -1,6 +1,6 @@
 # Aurel Browser
 
-A lightweight Rust browser app with a native in-app web view and liquid-glass inspired browser chrome. It uses the platform web engine: WebView2 on Windows and WebKit on macOS/Linux. Pages render inside the Aurel window; it does not launch your default browser.
+A lightweight Rust browser shell with an embedded native web view and a liquid-glass inspired auto-hiding toolbar. The address field and back, forward, and reload controls work inside the app. Windows uses WebView2; macOS and Linux use WebKit.
 
 ## Run
 
@@ -8,4 +8,6 @@ A lightweight Rust browser app with a native in-app web view and liquid-glass in
 cargo run --release
 ```
 
-Windows requires the Microsoft Edge WebView2 Runtime. Linux requires WebKitGTK 4.1 development libraries. The current prototype has one browsing surface with in-page address, back, forward, and reload controls. It is not Firefox and does not yet implement full tabs, private storage isolation, or tracking protection.
+Windows requires the Microsoft Edge WebView2 Runtime. Linux requires WebKitGTK 4.1 development libraries.
+
+The ad switch performs basic cosmetic hiding of common ad containers after they appear. It does not intercept or block network requests. A VPN is not included: a working VPN needs a tunnel service/provider and platform-specific networking integration, and this project has neither. The app currently has a single browsing surface and does not provide isolated private storage or Firefox-level protection.
