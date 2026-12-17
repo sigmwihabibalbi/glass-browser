@@ -1,15 +1,11 @@
-# Glass Browser
+# Aurel Browser
 
-A lightweight Rust browser shell with a Liquid Glass interface powered by [rust-glass](https://github.com/MasterKPG/rust-glass).
-
-## Requirements
-- Rust 1.90+
-- GPU with Vulkan, DirectX 12, or Metal support
+A lightweight Rust browser app with a native in-app web view and liquid-glass inspired browser chrome. It uses the platform web engine: WebView2 on Windows and WebKit on macOS/Linux. Pages render inside the Aurel window; it does not launch your default browser.
 
 ## Run
+
 ```sh
 cargo run --release
 ```
 
-## Current scope
-This is a UI prototype. It opens links through the system browser; tabs are shell tabs and do not embed webpages. Private browsing, tracking protection, and RAM controls are visual placeholders and do not yet affect browser data. The UI toolkit supports Windows, macOS, and Linux, subject to GPU driver support.
+Windows requires the Microsoft Edge WebView2 Runtime. Linux requires WebKitGTK 4.1 development libraries. The current prototype has one browsing surface with in-page address, back, forward, and reload controls. It is not Firefox and does not yet implement full tabs, private storage isolation, or tracking protection.
