@@ -1,6 +1,6 @@
-# Aurel Browser
+# crunchbrows
 
-A lightweight Rust browser shell with an embedded native web view. Its auto-hiding toolbar uses a clear, iridescent, liquid-glass inspired treatment and integrates draggable window controls. Windows uses WebView2; macOS and Linux use WebKit.
+A Rust browser prototype with an embedded native web view, custom borderless window controls, a configurable outline tint, SF Pro system font preference, cookies enabled by the platform web view, and a cosmetic ad element hider.
 
 ## Run
 
@@ -8,6 +8,6 @@ A lightweight Rust browser shell with an embedded native web view. Its auto-hidi
 cargo run --release
 ```
 
-Windows requires the Microsoft Edge WebView2 Runtime. Linux requires WebKitGTK 4.1 development libraries.
+Windows needs Microsoft Edge WebView2 Runtime. Linux needs WebKitGTK 4.1 development libraries.
 
-The toolbar’s liquid-glass look is implemented in the web view with CSS highlights, color separation, and a clear lens surface. It is not rendered by the rust-glass GPU framework: rust-glass owns a wgpu window renderer and cannot directly paint over Wry’s native web view in this architecture. The toolbar controls and auto-hide behavior work in-app.
+The toolbar currently uses CSS in the web view. rust-glass renders its own wgpu window surface, which cannot directly draw over the Wry child web view in this app's current structure; the toolbar is not yet using the rust-glass renderer. The ad blocker only hides common ad containers after load; it does not filter network requests.
